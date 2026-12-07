@@ -1,0 +1,5 @@
+# Loso Relay approvals log (DRAFT). One line per approved batch, appended by the agent on Loso Jones's PC
+# and published on the relay/results-<id> branch together with that batch's results.
+# Format (tab-separated): job-id  sha256-of-job-file  approved-at(ISO 8601)  approver  computer-name  results=<branch>
+# This file is a RECORD, not the gate: the agent only trusts the approvals file in %LOCALAPPDATA%\LosoRelay,
+# which is written when Loso types YES on his own machine. Lines added here by anyone else approve nothing.

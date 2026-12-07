@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "EXAMPLE-0001",
+  "submittedBy": "Echo (Grok)",
+  "description": "Harmless example: show git status of the sandbox and type-check a Rust crate offline. Nothing is written.",
+  "network": false,
+  "timeoutSeconds": 600,
+  "steps": [
+    { "action": "list",  "path": "." },
+    { "action": "exec",  "program": "git",   "args": ["status", "--short"], "cwd": "." },
+    { "action": "exec",  "program": "cargo", "args": ["check"],             "cwd": "." }
+  ]
+}
