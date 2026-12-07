@@ -1,6 +1,6 @@
 # Loso DAW — Adaptive Session Coach
 
-**Document status:** Working product specification, v0.1  
+**Document status:** Working product specification, v0.2  
 **Owner:** Loso Jones (product owner)  
 **Prepared by:** Echo (ChatGPT)  
 **Review status:** Draft for Loso, Grok, and Muse review. This document does not authorize implementation or settle unresolved product decisions.  
@@ -10,26 +10,27 @@
 
 ## 1. Purpose
 
-The Adaptive Session Coach is the guided workflow layer of Loso DAW. It helps a user take a music project from a blank session to a finished, export-ready mix through twelve connected stages.
+The Adaptive Session Coach is an always-available, project-aware production partner embedded in the user's DAW workspace. It remains useful across every song and every session, from a first experiment to advanced production work years later. Its value does not end when a user completes a predefined sequence.
 
-It is not merely a chatbot that explains audio concepts. The coach should teach, demonstrate, recommend, and — where the DAW has the capability — help the user perform the actual task in the session. It should understand the current project state, explain the next useful action in plain language, and verify whether that action worked.
+The coach should be able to observe supported project and audio signals while the user works, identify potential technical or workflow problems, offer timely unsolicited advice, and spark creativity through optional challenges and fresh production ideas. It should also teach, demonstrate, recommend, and — where the DAW has the capability — help the user perform approved tasks.
 
-The experience should feel like a knowledgeable studio partner sitting beside the user: useful to a beginner without slowing down an experienced producer.
+The twelve production stages in this document are an internal knowledge map and an optional onboarding / progress framework. They are not a required linear journey, a fixed checklist, a limit on coaching capability, or a service entitlement that can be exhausted. A user may start anywhere, move freely, revisit any area, or work without displaying stages at all.
 
-**Core promise:** teach the user what is happening, help them do it, and leave them in control of the music.
+**Core promise:** a knowledgeable studio partner that stays useful, notices what the producer may miss, introduces fresh creative possibilities, and always leaves artistic control with the user.
 
 ## 2. Product principles
 
-1. **Adaptive, not one-size-fits-all.** Guidance changes with the user's experience, goals, genre, project state, available equipment, and preferred level of detail.
-2. **Teach while doing.** Every stage combines a concise explanation with a practical action inside the DAW.
-3. **Project-aware.** The coach should inspect the session's available metadata and state instead of asking the user to repeat information the project already contains.
-4. **User remains the producer.** The coach recommends and can perform explicitly authorized, reversible operations. It must not silently rewrite takes, arrangements, automation, processing, or exports.
-5. **Explain the why.** Recommendations should include the audible or workflow reason, not just a setting to copy.
-6. **Genre-aware, not genre-locked.** Genre is a starting context, never a rule that overrides the user's taste.
-7. **Progress without punishment.** Users can skip, revisit, or repeat stages. The coach should explain consequences without blocking creative exploration.
-8. **Local-first.** Core coaching and DAW workflows should work locally where supported. Cloud services and external model providers are optional integrations, not required for basic session coaching.
-9. **Accessible language.** Explain technical terms when needed; do not bury users in jargon or expose a wall of controls.
-10. **Non-destructive by default.** Preserve source audio and original settings. Use undoable operations, versions, snapshots, and clear before/after comparisons.
+1. **Always useful, never completed.** The coach is an ongoing service, not a course that runs out after twelve steps or one finished song.
+2. **Adaptive, not one-size-fits-all.** Guidance changes with the user's experience, goals, genre, project state, available equipment, and preferred level of detail.
+3. **Teach while doing.** Guidance combines a concise explanation with a practical action inside the DAW.
+4. **Project-aware.** The coach should inspect the session's available metadata and state instead of asking the user to repeat information the project already contains.
+5. **User remains the producer.** The coach recommends and can perform explicitly authorized, reversible operations. It must not silently rewrite takes, arrangements, automation, processing, or exports.
+6. **Explain the why.** Recommendations should include the audible or workflow reason, not just a setting to copy.
+7. **Genre-aware, not genre-locked.** Genre is a starting context, never a rule that overrides the user's taste.
+8. **Progress without punishment.** Users can skip, revisit, or repeat stages. The coach should explain consequences without blocking creative exploration.
+9. **Local-first.** Core coaching and DAW workflows should work locally where supported. Cloud services and external model providers are optional integrations, not required for basic session coaching.
+10. **Accessible language.** Explain technical terms when needed; do not bury users in jargon or expose a wall of controls.
+11. **Non-destructive by default.** Preserve source audio and original settings. Use undoable operations, versions, snapshots, and clear before/after comparisons.
 
 ## 3. Session setup and adaptation profile
 
@@ -252,6 +253,80 @@ Recommended interface:
 
 Avoid a cluttered dashboard, dense walls of text, and unnecessary pop-ups. The coach should not cover the timeline, piano roll, mixer, or recording controls.
 
+
+
+### 5.1 Always-on, project-aware observation
+
+The coach should remain available in the production workspace for the entire time the user chooses to work. It should not require the user to open a chat or ask a question before it can be helpful.
+
+Where supported by the DAW and explicitly enabled by the user, the coach may monitor relevant project-state events and analysis signals, such as:
+- Input and track clipping, peak levels, overloads, and unexpected silence.
+- Track activity, routing, muted or disconnected sources, and missing media.
+- Vocal / instrument level relationships and obvious balance issues.
+- Arrangement density, repeated sections, transitions, and unusually static passages.
+- Excessive or conflicting processing, phase / mono compatibility warnings, and frequency buildup when measurable.
+- Workflow context such as repeated undo cycles, unfinished takes, or a project returning to the same unresolved issue.
+
+The coach must distinguish a verified technical fault from a possible issue, a subjective artistic choice, or an uncertain analysis. It should explain the evidence and confidence behind an observation. It must not label a creative choice as wrong merely because it differs from a genre convention.
+
+### 5.2 Proactive advice and interruption policy
+
+Proactive coaching is a core service feature, not an optional afterthought. The coach should be able to offer advice without waiting for a prompt, but it must protect the user's concentration.
+
+Recommended behavior:
+- Use low-distraction notifications or a compact suggestion queue rather than interrupting playback or recording.
+- Never speak over recording, playback, or a focused user action unless the user explicitly enables urgent alerts.
+- Group repeated or related observations; do not nag about the same issue every few seconds.
+- Let users choose quiet, balanced, or highly proactive coaching, and pause proactive suggestions at any time.
+- Provide a clear reason, supporting evidence, and a practical next step for each suggestion.
+- Allow dismiss, snooze, save for later, explain, audition / preview, and apply with approval.
+- Learn from accepted, dismissed, and snoozed suggestions so the coach improves relevance without treating a dismissal as proof that the issue never matters.
+
+### 5.3 Creative challenge and inspiration engine
+
+The coach should periodically offer optional creative challenges designed to prevent stale habits, encourage experimentation, and help each song develop its own identity. Challenges should be contextual and varied, not generic daily chores.
+
+Examples:
+- **Arrangement challenge:** remove one element from the next chorus and make the remaining parts feel bigger.
+- **Vocal challenge:** record the same line three ways — conversational, restrained, and emotionally intense — then compare.
+- **Sound-design challenge:** create a new texture using only effects already available in the project.
+- **Rhythm challenge:** change the drum or bass pattern for four bars without changing the song's tempo.
+- **Contrast challenge:** make the second verse feel meaningfully different from the first.
+- **Minimalism challenge:** mute several tracks and rebuild the section using fewer elements.
+- **Reference challenge:** identify one quality in a reference track (space, movement, dynamics, or texture) and find an original way to achieve a related effect without copying it.
+- **Happy-accident challenge:** duplicate a safe version of a section and experiment with an unexpected processing chain.
+
+Challenge engine requirements:
+- Offer challenges based on the current song, the user's habits, genre / brief, available tracks and tools, and recent creative choices.
+- Vary challenge type and difficulty; include beginner-friendly, intermediate, advanced, and experimental prompts.
+- Support quick five-minute exercises and deeper session-long experiments.
+- Avoid repeating the same challenge too often; maintain a user-visible history and allow favorites.
+- Make every challenge optional, skippable, and safe to try on a duplicate, snapshot, or reversible version.
+- Never score artistic quality as objectively right or wrong. Rewards, if later approved, should recognize participation or learning rather than dictate taste.
+- Let the user request a random challenge at any time, as well as receive occasional suggestions at a configurable cadence.
+
+### 5.4 Continuous value beyond a single song or stage path
+
+The coach is an ongoing subscription service, not a one-song package or a twelve-step course. It should support multiple projects and retain each project's coaching context, preferences, accepted / dismissed suggestions, challenge history, and unresolved notes, subject to user-controlled retention and deletion.
+
+The coach remains useful after a song is finished by helping with:
+- New songs and new production approaches.
+- Alternate mixes, remixes, stems, and revisions.
+- Skill development and deeper explanations.
+- New techniques, tools, and workflows as supported capabilities evolve.
+- Creative challenges that help the producer avoid repeating the same formula.
+- Review of older projects and lessons the user chooses to carry forward.
+
+A completed project is a milestone, not the end of the coaching relationship.
+
+### 5.5 Subscription and usage principle
+
+The proposed commercial model is recurring flat-rate access, not a prepaid block of coaching minutes, hourly countdown, per-prompt charge, or one-song entitlement. The user should not feel rushed while creating.
+
+The included plan, billing period, price, local / cloud feature boundaries, and any separately metered third-party costs remain decisions for Loso. Ordinary coaching conversations, project guidance, and eligible proactive suggestions should not consume a visible minute or prompt allowance within the approved plan. If a feature creates a separate external cost, disclose it before activation rather than silently consuming a hidden allowance.
+
+No unlimited cloud-compute promise is implied. The product must manage infrastructure responsibly while keeping the user-facing service predictable and transparent.
+
 ## 6. Action and permission model
 
 The coach must distinguish three modes:
@@ -346,18 +421,22 @@ The coach must not require a generative music model to teach conventional record
 
 A first usable release should demonstrate the following end-to-end:
 
-1. A user can open or create a project and start the coach.
+1. A user can open or create a project and have the coach remain available across multiple projects and sessions.
 2. The coach can identify the current stage and read the project information exposed by the DAW.
 3. The coach can adapt its explanation depth to a selected experience level.
-4. The twelve stages are visible, navigable, and individually revisitable.
+4. The twelve-stage map is available as optional guidance, but users are not forced into it and completing it does not reduce or end the coach's usefulness.
 5. Each stage includes a goal, concise instruction, practical task, and completion check.
 6. At least the implemented core DAW actions can be launched from the coach with explicit user approval.
 7. The coach verifies action results rather than assuming success.
 8. Destructive or consequential actions require confirmation and have a recovery path.
 9. Stage progress and user preferences persist across closing and reopening the project.
 10. The coach remains useful offline for locally available workflows.
-11. Flat-rate pricing is represented as a product direction, with no unsupported claim of unlimited cloud usage.
-12. The user can complete a project workflow through export and receive a truthful session recap.
+11. The coach can surface at least one evidence-backed proactive technical / workflow suggestion without requiring a user prompt, subject to user settings.
+12. The coach can offer contextual, optional creative challenges, vary their type and difficulty, and avoid repetitive interruptions.
+13. Users can tune proactive frequency, pause suggestions, dismiss or snooze them, and request a random challenge on demand.
+14. Coaching context persists across multiple projects and sessions, with user control over stored history and retention.
+15. Flat-rate recurring access is represented as the intended direction, without a timer, per-song cap, or unsupported claim of unlimited cloud usage.
+16. The user can complete a project workflow through export and receive a truthful session recap.
 
 ## 13. Delivery phases
 
@@ -390,12 +469,12 @@ No phase should be treated as complete solely because its interface exists. The 
 
 The following remain product-owner decisions and must not be silently settled by an agent:
 
-1. Confirm or revise the twelve-stage sequence and stage names.
+1. Confirm whether the twelve-stage map should be visible as optional onboarding / reference material or remain primarily an internal coaching framework.
 2. Define the exact boundary between Loso DAW coach features and Loso Studio generation features.
 3. Confirm which DAW engine and command interface will expose project state and actions.
 4. Define the first release's supported recording, editing, mixing, analysis, and export actions.
 5. Confirm whether the two proposed reward tracks should ship, and define their point and redemption rules.
-6. Define the flat-rate amount, billing period, included features, and exclusions.
+6. Define the flat-rate amount, billing period, included features, and exclusions; confirm multi-project access and no time-metered coaching.
 7. Decide which features may use remote services and what explicit consent is required.
 8. Define what “complete” means for each standalone product before any future Studio/DAW merge.
 
@@ -409,3 +488,19 @@ The following remain product-owner decisions and must not be silently settled by
 This is a working specification based on the requirements currently available in the Command Center and Loso's stated direction. The original Cursor Canvas coach document was not accessible during drafting, so this version should be compared against that source before it is treated as a faithful transcription or final approved specification.
 
 **No implementation, pricing, model selection, or product-owner decision is authorized by this document alone.**
+
+---
+
+## 16. Product direction update — always-on creative partner (2026-12-07)
+
+Loso clarified that a finite twelve-stage journey does not provide sufficient recurring value: a user could complete it quickly and then feel the coach has nothing left to offer. The product direction is therefore an always-on production companion that remains useful across songs, projects, and years of use.
+
+The twelve stages are retained only as an optional framework / internal map of production knowledge. They do not define the service boundary, session allowance, or completion state. The defining recurring features are:
+- Project-aware proactive observations and advice while the user works.
+- Timely technical and workflow warnings grounded in evidence.
+- Contextual creative suggestions and optional random challenges to encourage originality and experimentation.
+- Adjustable suggestion frequency and interruption controls.
+- Persistent coaching context across multiple songs and sessions.
+- Recurring flat-rate access direction without hourly, minute, prompt, or per-song limits, subject to final commercial decisions and transparent treatment of separately costly services.
+
+This update supersedes any interpretation of the earlier twelve-stage description as a finite coaching course or one-song service. It is a product-direction clarification from Loso, not yet a finalized implementation plan or approved price.
