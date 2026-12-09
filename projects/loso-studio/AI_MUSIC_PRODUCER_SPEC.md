@@ -327,7 +327,9 @@ A completed project is a milestone, not the end of the production guidance relat
 
 ### 5.5 Subscription and usage principle
 
-The proposed commercial model is recurring flat-rate access, not a prepaid block of production guidance minutes, hourly countdown, per-prompt charge, or one-song entitlement. The user should not feel rushed while creating.
+The proposed commercial model is recurring flat-rate access, not a prepaid block of production guidance minutes, hourly countdown, per-prompt charge, or one-song entitlement.
+
+> **Decided by Loso Jones, Dec 8, 2026 (pricing structure):** flat monthly fee as the base rate, with optional prepaid tiers at quarterly (3-month), half-year (6-month), and full-year (12-month) intervals. Not credit-based, not per-prompt. Tier dollar amounts and any prepay discount are not set. See [`decisions/2026-12-08-coach-pricing.md`](../../decisions/2026-12-08-coach-pricing.md). The user should not feel rushed while creating.
 
 The included plan, billing period, price, local / cloud feature boundaries, and any separately metered third-party costs remain decisions for Loso. Ordinary production guidance conversations, project guidance, and eligible proactive suggestions should not consume a visible minute or prompt allowance within the approved plan. If a feature creates a separate external cost, disclose it before activation rather than silently consuming a hidden allowance.
 
@@ -356,6 +358,8 @@ The AI producer must never claim to have listened to, analyzed, processed, saved
 **Product-owner direction recorded from Loso:** the adaptive AI producer is intended to use flat-rate pricing rather than charging per production guidance interaction or per prompt.
 
 This document preserves that direction. It does not invent a price, billing period, tier structure, or unlimited-cloud-inference promise.
+
+> **Decided by Loso Jones, Dec 8, 2026 (pricing structure):** flat monthly fee as the base rate, with optional prepaid tiers at quarterly (3-month), half-year (6-month), and full-year (12-month) intervals. Not credit-based, not per-prompt. The dollar amount for each tier, any prepay discount, included features, exclusions, and external compute costs remain open. See [`decisions/2026-12-08-coach-pricing.md`](../../decisions/2026-12-08-coach-pricing.md).
 
 Before launch, the product and engineering teams must define:
 - What the flat rate includes.
@@ -480,7 +484,7 @@ The following remain product-owner decisions and must not be silently settled by
 3. Confirm which DAW engine and command interface will expose project state and actions.
 4. Define the first release's supported recording, editing, mixing, analysis, and export actions.
 5. Confirm whether the two proposed reward tracks should ship, and define their point and redemption rules.
-6. Define the flat-rate amount, billing period, included features, and exclusions; confirm multi-project access and no time-metered production guidance.
+6. Define the flat-rate amount, billing period, included features, and exclusions; confirm multi-project access and no time-metered production guidance. **Partly resolved (Loso Jones, Dec 8, 2026):** the structure is decided, a flat monthly fee as the base rate plus optional prepaid 3-, 6-, and 12-month tiers (not credit-based, not per-prompt). Still open: tier dollar amounts, any prepay discount, included features and exclusions, compute costs, and confirmation of multi-project access.
 7. Decide which features may use remote services and what explicit consent is required.
 8. Define what “complete” means for each standalone product before any future Studio/DAW merge.
 
