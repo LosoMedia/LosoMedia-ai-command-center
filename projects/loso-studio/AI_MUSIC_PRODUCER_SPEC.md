@@ -327,9 +327,9 @@ A completed project is a milestone, not the end of the production guidance relat
 
 ### 5.5 Subscription and usage principle
 
-The proposed commercial model is recurring flat-rate access, not a prepaid block of production guidance minutes, hourly countdown, per-prompt charge, or one-song entitlement.
+The proposed commercial model is recurring flat-rate access, not a prepaid block of production guidance minutes, hourly countdown, per-prompt charge, or one-song entitlement. The user should not feel rushed while creating.
 
-> **Decided by Loso Jones, Dec 8, 2026 (pricing structure):** flat monthly fee as the base rate, with optional prepaid tiers at quarterly (3-month), half-year (6-month), and full-year (12-month) intervals. Not credit-based, not per-prompt. Tier dollar amounts and any prepay discount are not set. See [`decisions/2026-12-08-coach-pricing.md`](../../decisions/2026-12-08-coach-pricing.md). The user should not feel rushed while creating.
+> **Decided by Loso Jones, Dec 8, 2026 (pricing structure):** flat monthly fee as the base rate, with optional prepaid tiers at quarterly (3-month), half-year (6-month), and full-year (12-month) intervals. Not credit-based, not per-prompt. Tier dollar amounts and any prepay discount are not set. See [`decisions/2026-12-08-coach-pricing.md`](../../decisions/2026-12-08-coach-pricing.md).
 
 The included plan, billing period, price, local / cloud feature boundaries, and any separately metered third-party costs remain decisions for Loso. Ordinary production guidance conversations, project guidance, and eligible proactive suggestions should not consume a visible minute or prompt allowance within the approved plan. If a feature creates a separate external cost, disclose it before activation rather than silently consuming a hidden allowance.
 
