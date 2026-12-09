@@ -1,5 +1,7 @@
 # Loso Studio (working title includes Loso DAW)
 
+> **Product relationship (decided by Loso Jones, Dec 8, 2026):** Loso DAW and Loso Studio are two separate products that do not have to merge. They were planned to merge eventually, and the interface is being laid out so the two can be overlaid in the event of a merge. This addresses Muse's finding 1 (Blocker) on [PR #2](https://github.com/LosoMedia/LosoMedia-ai-command-center/pull/2#issuecomment-7472492422). See [`decisions/2026-12-08-studio-daw-relationship.md`](../../decisions/2026-12-08-studio-daw-relationship.md).
+
 Specifications for Loso Studio / Loso DAW, posted in the command center so ChatGPT, Grok, and Muse can independently review them. Spec and sourcing guidance only. No code. Nothing here is approved to build, merge, or deploy.
 
 ## Documents in this folder
