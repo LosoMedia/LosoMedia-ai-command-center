@@ -1,0 +1,22 @@
+{
+  "_comment": "Copy to %LOCALAPPDATA%\\LosoRelay\\relay-config.json (setup.ps1 does this). Lives OUTSIDE the repo and the sandbox.",
+  "sandbox":   "C:\\Users\\nakaj\\Documents\\Loso Studio\\sandbox",
+  "clone":     "C:\\Users\\nakaj\\LosoRelay\\command-center",
+  "stateDir":  "C:\\Users\\nakaj\\AppData\\Local\\LosoRelay",
+  "allowlist": "C:\\Users\\nakaj\\AppData\\Local\\LosoRelay\\allowlist.json",
+  "approver":  "Loso Jones",
+  "branch":    "main",
+  "pollSeconds": 60,
+  "stepTimeoutSeconds": 900,
+  "outputCapBytes": 262144,
+  "allowNetworkJobs": false,
+  "push": true,
+  "programs": {
+    "git":    "C:\\Program Files\\Git\\cmd\\git.exe",
+    "cargo":  "C:\\Users\\nakaj\\.cargo\\bin\\cargo.exe",
+    "node":   "C:\\Program Files\\nodejs\\node.exe",
+    "npmCli": "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+    "cmake":  "C:\\Program Files\\CMake\\bin\\cmake.exe",
+    "ctest":  "C:\\Program Files\\CMake\\bin\\ctest.exe"
+  }
+}

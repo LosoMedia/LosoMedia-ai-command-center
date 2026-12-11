@@ -1,0 +1,68 @@
+{
+  "_comment": "Loso Relay allowlist (DRAFT). The agent uses a LOCAL pinned copy of this file, never the repo copy directly. Changing the repo copy changes nothing until Loso Jones copies it over by hand.",
+  "version": 1,
+  "maxSteps": 20,
+  "maxArgs": 32,
+  "maxArgLength": 400,
+  "maxWriteBytes": 524288,
+  "forbiddenChars": ";|&<>`$%^\"'!*?(){}[]:",
+  "programs": {
+    "git": {
+      "prefixArgs": ["--no-pager", "-c", "core.hooksPath=__loso_relay_no_hooks__", "-c", "core.fsmonitor=false",
+                     "-c", "protocol.allow=never", "-c", "credential.helper=", "-c", "core.pager=", "-c", "core.editor=__loso_relay_no_editor__"],
+      "denyFlags": ["-c", "-C", "--git-dir", "--work-tree", "--exec-path", "--upload-pack", "--receive-pack", "--config-env",
+                    "--global", "--system", "--file", "--output", "--ext-diff", "--textconv", "--no-verify", "--exec",
+                    "--open-files-in-pager", "--template", "--pathspec-from-file", "--interactive", "-i", "-p", "--patch",
+                    "-e", "--edit", "-D", "--force", "-f", "--namespace", "--super-prefix"],
+      "subcommands": {
+        "status":   {},
+        "diff":     { "autoArgs": ["--no-ext-diff", "--no-textconv"] },
+        "log":      { "autoArgs": ["--no-ext-diff"] },
+        "add":      {},
+        "commit":   { "requireOneOf": ["-m", "--message"] },
+        "checkout": { "requireNext": ["-b"] },
+        "branch":   {},
+        "restore":  {}
+      }
+    },
+    "cargo": {
+      "offlineArgs": ["--offline"],
+      "denyFlags": ["--config", "-Z", "--manifest-path", "--target-dir", "--registry", "--index", "--git", "--path",
+                    "--root", "--token", "-C", "--lockfile-path"],
+      "subcommands": {
+        "build":  { "offline": true },
+        "check":  { "offline": true },
+        "test":   { "offline": true },
+        "clippy": { "offline": true },
+        "run":    { "offline": true },
+        "fmt":    {},
+        "tauri":  { "requireNext": ["dev", "build"] }
+      }
+    },
+    "npm": {
+      "launcher": "node",
+      "launcherArgsFromConfig": ["npmCli"],
+      "offlineArgs": ["--offline"],
+      "denyFlags": ["--prefix", "-g", "--global", "--location", "--registry", "--userconfig", "--globalconfig",
+                    "--script-shell", "--cache", "--node-options", "--include-workspace-root", "-w", "--workspace", "--workspaces"],
+      "subcommands": {
+        "run":  { "offline": true, "requireNextNonFlag": true },
+        "ci":   { "offline": true },
+        "test": { "offline": true }
+      }
+    },
+    "cmake": {
+      "_comment": "Build an ALREADY-CONFIGURED JUCE build tree only. Configure (cmake -S/-B, which fetches JUCE) stays a manual step for Loso.",
+      "denyFlags": ["-P", "-E", "-D", "-C", "--install", "--preset", "-S", "-B"],
+      "subcommands": {
+        "--build": { "requireNextNonFlag": true }
+      }
+    },
+    "ctest": {
+      "denyFlags": ["-S", "-D", "--build-and-test", "--script", "-T", "--extra-submit", "--resource-spec-file"],
+      "subcommands": {
+        "--test-dir": { "requireNextNonFlag": true }
+      }
+    }
+  }
+}
